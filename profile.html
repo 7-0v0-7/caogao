@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - BookMart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="flex items-center">
+                            <i class="fas fa-book text-indigo-600 text-2xl mr-2"></i>
+                            <span class="text-xl font-bold text-gray-900">BookMart</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex-1 max-w-lg mx-8">
+                    <div class="relative">
+                        <input type="text" placeholder="搜索图书、作者、出版社..." 
+                               class="w-full px-4 py-2 pl-10 pr-4 text-gray-700 bg-gray-100 border rounded-lg focus:outline-none focus:border-indigo-500">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="products.html" class="text-gray-700 hover:text-indigo-600 transition duration-200">
+                        <i class="fas fa-th-large mr-1"></i>分类
+                    </a>
+                    <a href="cart.html" class="text-gray-700 hover:text-indigo-600 transition duration-200 relative">
+                        <i class="fas fa-shopping-cart mr-1"></i>购物车
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </a>
+                    <div class="relative group">
+                        <button class="flex items-center text-indigo-600 font-medium">
+                            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=32&h=32&fit=crop&crop=face" 
+                                 alt="用户头像" class="w-8 h-8 rounded-full mr-2">
+                            <span>张同学</span>
+                            <i class="fas fa-chevron-down ml-1"></i>
+                        </button>
+                        <div class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg hidden group-hover:block">
+                            <a href="profile.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-50">个人中心</a>
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-50">设置</a>
+                            <a href="auth.html" class="block px-4 py-2 text-gray-700 hover:bg-gray-50">退出登录</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- 侧边栏 -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <!-- 用户信息 -->
+                    <div class="bg-gradient-to-r from-indigo-500 to-purple-600 p-6 text-white text-center">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face" 
+                             alt="用户头像" class="w-20 h-20 rounded-full mx-auto mb-3 border-4 border-white">
+                        <h3 class="font-semibold text-lg">张同学</h3>
+                        <p class="text-indigo-100 text-sm">会员等级：金牌会员</p>
+                        <div class="flex justify-center space-x-4 mt-4 text-sm">
+                            <div class="text-center">
+                                <div class="font-bold">128</div>
+                                <div class="text-indigo-200">积分</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="font-bold">15</div>
+                                <div class="text-indigo-200">订单</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="font-bold">8</div>
+                                <div class="text-indigo-200">收藏</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 菜单 -->
+                    <nav class="p-4">
+                        <ul class="space-y-2">
+                            <li>
+                                <a href="#dashboard" class="menu-item active flex items-center px-4 py-3 text-indigo-600 bg-indigo-50 rounded-lg" data-tab="dashboard">
+                                    <i class="fas fa-tachometer-alt mr-3"></i>概览
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#orders" class="menu-item flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-tab="orders">
+                                    <i class="fas fa-shopping-bag mr-3"></i>我的订单
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#favorites" class="menu-item flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-tab="favorites">
+                                    <i class="fas fa-heart mr-3"></i>我的收藏
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#addresses" class="menu-item flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-tab="addresses">
+                                    <i class="fas fa-map-marker-alt mr-3"></i>收货地址
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#coupons" class="menu-item flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-tab="coupons">
+                                    <i class="fas fa-ticket-alt mr-3"></i>优惠券
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#profile" class="menu-item flex items-center px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg" data-tab="profile">
+                                    <i class="fas fa-user-cog mr-3"></i>账户设置
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- 主内容区域 -->
+            <div class="lg:col-span-3">
+                <!-- 概览页面 -->
+                <div id="dashboard" class="tab-content">
+                    <!-- 快捷操作 -->
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-clock text-blue-600"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 mb-2">待付款</h3>
+                            <p class="text-2xl font-bold text-blue-600">2</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                            <div class="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-truck text-orange-600"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 mb-2">待收货</h3>
+                            <p class="text-2xl font-bold text-orange-600">1</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                            <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-star text-green-600"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 mb-2">待评价</h3>
+                            <p class="text-2xl font-bold text-green-600">3</p>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                            <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <i class="fas fa-undo text-purple-600"></i>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 mb-2">退换货</h3>
+                            <p class="text-2xl font-bold text-purple-600">0</p>
+                        </div>
+                    </div>
+
+                    <!-- 最近订单 -->
+                    <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">最近订单</h3>
+                            <a href="#" class="text-indigo-600 hover:text-indigo-800 text-sm">查看全部</a>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4 p-4 border rounded-lg">
+                                <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=60&h=80&fit=crop" 
+                                     alt="深度学习" class="w-12 h-16 object-cover rounded">
+                                <div class="flex-1">
+                                    <h4 class="font-medium text-gray-900">深度学习</h4>
+                                    <p class="text-sm text-gray-600">订单号：BM202401150001</p>
+                                    <p class="text-sm text-gray-500">下单时间：2024-01-15 14:30</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-bold text-gray-900">¥89.00</p>
+                                    <span class="inline-block px-2 py-1 bg-green-100 text-green-800 text-xs rounded">已完成</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 推荐图书 -->
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-6">为您推荐</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="text-center">
+                                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=120&h=160&fit=crop" 
+                                     alt="算法导论" class="w-24 h-32 object-cover rounded mx-auto mb-3">
+                                <h4 class="font-medium text-gray-900 mb-1">算法导论</h4>
+                                <p class="text-sm text-gray-600 mb-2">Thomas H. Cormen</p>
+                                <p class="font-bold text-indigo-600">¥128.00</p>
+                            </div>
+                            <div class="text-center">
+                                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=120&h=160&fit=crop" 
+                                     alt="Python编程" class="w-24 h-32 object-cover rounded mx-auto mb-3">
+                                <h4 class="font-medium text-gray-900 mb-1">Python编程</h4>
+                                <p class="text-sm text-gray-600 mb-2">Eric Matthes</p>
+                                <p class="font-bold text-indigo-600">¥69.00</p>
+                            </div>
+                            <div class="text-center">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=160&fit=crop" 
+                                     alt="设计模式" class="w-24 h-32 object-cover rounded mx-auto mb-3">
+                                <h4 class="font-medium text-gray-900 mb-1">设计模式</h4>
+                                <p class="text-sm text-gray-600 mb-2">Gang of Four</p>
+                                <p class="font-bold text-indigo-600">¥79.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 我的订单 -->
+                <div id="orders" class="tab-content hidden">
+                    <div class="bg-white rounded-lg shadow-md">
+                        <div class="border-b p-6">
+                            <h2 class="text-xl font-semibold text-gray-900">我的订单</h2>
+                            <div class="flex space-x-4 mt-4">
+                                <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg">全部</button>
+                                <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">待付款</button>
+                                <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">待发货</button>
+                                <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">待收货</button>
+                                <button class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg">已完成</button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="space-y-6">
+                                <div class="border rounded-lg p-4">
+                                    <div class="flex justify-between items-center mb-4">
+                                        <div>
+                                            <span class="text-sm text-gray-500">订单号：BM202401150001</span>
+                                            <span class="ml-4 text-sm text-gray-500">下单时间：2024-01-15 14:30</span>
+                                        </div>
+                                        <span class="px-3 py-1 bg-green-100 text-green-800 text-sm rounded">已完成</span>
+                                    </div>
+                                    
+                                    <div class="flex items-center space-x-4">
+                                        <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=80&h=100&fit=crop" 
+                                             alt="深度学习" class="w-16 h-20 object-cover rounded">
+                                        <div class="flex-1">
+                                            <h4 class="font-medium text-gray-900">深度学习</h4>
+                                            <p class="text-sm text-gray-600">Ian Goodfellow</p>
+                                            <p class="text-sm text-gray-500">数量：1</p>
+                                        </div>
+                                        <div class="text-right">
+                                            <p class="font-bold text-gray-900">¥89.00</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex justify-end space-x-3 mt-4">
+                                        <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50">
+                                            再次购买
+                                        </button>
+                                        <button class="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700">
+                                            评价
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 我的收藏 -->
+                <div id="favorites" class="tab-content hidden">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">我的收藏</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <div class="border rounded-lg p-4 hover:shadow-md transition duration-200">
+                                <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=120&h=160&fit=crop" 
+                                     alt="算法导论" class="w-full h-48 object-cover rounded mb-3">
+                                <h3 class="font-medium text-gray-900 mb-2">算法导论</h3>
+                                <p class="text-sm text-gray-600 mb-2">Thomas H. Cormen</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="font-bold text-indigo-600">¥128.00</span>
+                                    <button class="text-gray-400 hover:text-red-500">
+                                        <i class="fas fa-heart-broken"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 其他选项卡内容 -->
+                <div id="addresses" class="tab-content hidden">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">收货地址</h2>
+                        <p class="text-gray-600">地址管理功能...</p>
+                    </div>
+                </div>
+
+                <div id="coupons" class="tab-content hidden">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">我的优惠券</h2>
+                        <p class="text-gray-600">优惠券列表...</p>
+                    </div>
+                </div>
+
+                <div id="profile" class="tab-content hidden">
+                    <div class="bg-white rounded-lg shadow-md p-6">
+                        <h2 class="text-xl font-semibold text-gray-900 mb-6">账户设置</h2>
+                        <p class="text-gray-600">个人信息设置...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-gray-400">
+                <p>&copy; 2024 BookMart. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 选项卡切换功能
+        document.querySelectorAll('.menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 移除所有活动状态
+                document.querySelectorAll('.menu-item').forEach(menuItem => {
+                    menuItem.classList.remove('active', 'text-indigo-600', 'bg-indigo-50');
+                    menuItem.classList.add('text-gray-700');
+                });
+                
+                // 隐藏所有内容
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // 激活当前选项卡
+                this.classList.add('active', 'text-indigo-600', 'bg-indigo-50');
+                this.classList.remove('text-gray-700');
+                
+                // 显示对应内容
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

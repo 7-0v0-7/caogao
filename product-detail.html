@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深度学习 - 商品详情 - BookMart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .book-card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease;
+        }
+        .thumbnail {
+            transition: all 0.3s ease;
+        }
+        .thumbnail:hover {
+            border-color: #6366f1;
+        }
+        .tab-active {
+            border-bottom: 2px solid #6366f1;
+            color: #6366f1;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- 导航栏 -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <a href="index.html" class="flex items-center">
+                            <i class="fas fa-book text-indigo-600 text-2xl mr-2"></i>
+                            <span class="text-xl font-bold text-gray-900">BookMart</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex-1 max-w-lg mx-8">
+                    <div class="relative">
+                        <input type="text" placeholder="搜索图书、作者、出版社..." 
+                               class="w-full px-4 py-2 pl-10 pr-4 text-gray-700 bg-gray-100 border rounded-lg focus:outline-none focus:border-indigo-500">
+                        <div class="absolute inset-y-0 left-0 flex items-center pl-3">
+                            <i class="fas fa-search text-gray-400"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <a href="products.html" class="text-gray-700 hover:text-indigo-600 transition duration-200">
+                        <i class="fas fa-th-large mr-1"></i>分类
+                    </a>
+                    <a href="cart.html" class="text-gray-700 hover:text-indigo-600 transition duration-200 relative">
+                        <i class="fas fa-shopping-cart mr-1"></i>购物车
+                        <span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">3</span>
+                    </a>
+                    <a href="auth.html" class="text-gray-700 hover:text-indigo-600 transition duration-200">
+                        <i class="fas fa-user mr-1"></i>登录
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 面包屑导航 -->
+    <div class="bg-white border-b">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <nav class="flex" aria-label="Breadcrumb">
+                <ol class="flex items-center space-x-2">
+                    <li>
+                        <a href="index.html" class="text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-home"></i>
+                        </a>
+                    </li>
+                    <li><i class="fas fa-chevron-right text-gray-400"></i></li>
+                    <li>
+                        <a href="products.html" class="text-gray-500 hover:text-gray-700">计算机图书</a>
+                    </li>
+                    <li><i class="fas fa-chevron-right text-gray-400"></i></li>
+                    <li class="text-gray-900 font-medium">深度学习</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+            <!-- 左侧：图片展示 -->
+            <div>
+                <div class="sticky top-24">
+                    <div class="mb-4">
+                        <img id="mainImage" src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500&h=600&fit=crop" 
+                             alt="深度学习" class="w-full h-96 object-cover rounded-lg shadow-lg">
+                    </div>
+                    
+                    <div class="flex space-x-3">
+                        <img src="https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=100&h=120&fit=crop" 
+                             alt="封面" class="thumbnail w-20 h-24 object-cover rounded border cursor-pointer border-indigo-500"
+                             onclick="changeMainImage(this.src.replace('w=100&h=120', 'w=500&h=600'))">
+                        <img src="https://images.unsplash.com/photo-1532012197267-da84d127e765?w=100&h=120&fit=crop" 
+                             alt="目录" class="thumbnail w-20 h-24 object-cover rounded border cursor-pointer"
+                             onclick="changeMainImage(this.src.replace('w=100&h=120', 'w=500&h=600'))">
+                        <img src="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=100&h=120&fit=crop" 
+                             alt="内页" class="thumbnail w-20 h-24 object-cover rounded border cursor-pointer"
+                             onclick="changeMainImage(this.src.replace('w=100&h=120', 'w=500&h=600'))">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：商品信息 -->
+            <div>
+                <div class="space-y-6">
+                    <div>
+                        <h1 class="text-3xl font-bold text-gray-900 mb-2">深度学习</h1>
+                        <p class="text-lg text-gray-600 mb-4">Deep Learning</p>
+                        
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="flex items-center">
+                                <div class="flex text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="text-gray-600 ml-2">4.8分</span>
+                            </div>
+                            <div class="text-gray-600">
+                                <i class="fas fa-comment mr-1"></i>128条评价
+                            </div>
+                            <div class="text-gray-600">
+                                <i class="fas fa-shopping-cart mr-1"></i>月销1000+
+                            </div>
+                        </div>
+
+                        <div class="bg-red-50 p-4 rounded-lg mb-6">
+                            <div class="flex items-baseline space-x-3">
+                                <span class="text-3xl font-bold text-red-600">¥89.00</span>
+                                <span class="text-lg text-gray-500 line-through">¥118.00</span>
+                                <span class="bg-red-500 text-white px-2 py-1 rounded text-sm">7.5折</span>
+                            </div>
+                            <p class="text-sm text-red-600 mt-1">限时特价，数量有限</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h3 class="font-semibold text-gray-900 mb-3">图书信息</h3>
+                        <div class="grid grid-cols-2 gap-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">作者：</span>
+                                <span class="text-gray-900">Ian Goodfellow</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">出版社：</span>
+                                <span class="text-gray-900">人民邮电出版社</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">出版时间：</span>
+                                <span class="text-gray-900">2017年7月</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">ISBN：</span>
+                                <span class="text-gray-900">9787115461476</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center space-x-4">
+                        <span class="text-gray-700 font-medium">数量：</span>
+                        <div class="flex items-center border rounded">
+                            <button id="decreaseBtn" class="px-3 py-1 hover:bg-gray-100" onclick="changeQuantity(-1)">-</button>
+                            <span id="quantity" class="px-4 py-1 border-x">1</span>
+                            <button id="increaseBtn" class="px-3 py-1 hover:bg-gray-100" onclick="changeQuantity(1)">+</button>
+                        </div>
+                        <span class="text-gray-500 text-sm">库存999件</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <button class="w-full bg-indigo-600 text-white py-3 rounded-lg font-medium hover:bg-indigo-700 transition duration-200">
+                            <i class="fas fa-cart-plus mr-2"></i>加入购物车
+                        </button>
+                        <button class="w-full bg-orange-500 text-white py-3 rounded-lg font-medium hover:bg-orange-600 transition duration-200">
+                            <i class="fas fa-bolt mr-2"></i>立即购买
+                        </button>
+                        <div class="flex space-x-3">
+                            <button class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-50 transition duration-200">
+                                <i class="fas fa-heart mr-1"></i>收藏
+                            </button>
+                            <button class="flex-1 border border-gray-300 text-gray-700 py-2 rounded-lg hover:bg-gray-50 transition duration-200">
+                                <i class="fas fa-share mr-1"></i>分享
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 详情选项卡 -->
+        <div class="bg-white rounded-lg shadow-md">
+            <div class="border-b">
+                <nav class="flex space-x-8 px-6">
+                    <button class="tab-button py-4 font-medium tab-active" data-tab="description">商品介绍</button>
+                    <button class="tab-button py-4 font-medium text-gray-500 hover:text-gray-700" data-tab="reviews">用户评价 (128)</button>
+                </nav>
+            </div>
+
+            <div class="p-6">
+                <div id="description" class="tab-content">
+                    <div class="prose max-w-none">
+                        <h3 class="text-xl font-semibold mb-4">内容简介</h3>
+                        <p class="text-gray-700 leading-relaxed mb-6">
+                            《深度学习》由三位全球知名的专家Ian Goodfellow、Yoshua Bengio和Aaron Courville撰写，是深度学习领域奠基性的经典教材。本书全面介绍了深度学习的数学及概念背景，涵盖了业界用到的深度学习技术。
+                        </p>
+                        
+                        <h4 class="text-lg font-semibold mb-3">本书特色</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-2 mb-6">
+                            <li>由深度学习领域的奠基人和知名专家撰写</li>
+                            <li>全面介绍深度学习的数学基础和核心概念</li>
+                            <li>涵盖深度学习的各种网络结构和训练技巧</li>
+                            <li>提供丰富的实例和应用案例</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div id="reviews" class="tab-content hidden">
+                    <div class="space-y-6">
+                        <div class="bg-gray-50 p-6 rounded-lg">
+                            <div class="text-center">
+                                <div class="text-4xl font-bold text-gray-900 mb-2">4.8</div>
+                                <div class="flex justify-center text-yellow-400 mb-2">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="text-gray-600">共128条评价</div>
+                            </div>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="border-b pb-4">
+                                <div class="flex items-start space-x-3">
+                                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
+                                         alt="用户头像" class="w-10 h-10 rounded-full">
+                                    <div class="flex-1">
+                                        <div class="flex items-center space-x-2 mb-1">
+                                            <span class="font-medium text-gray-900">张同学</span>
+                                            <div class="flex text-yellow-400">
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                                <i class="fas fa-star text-xs"></i>
+                                            </div>
+                                        </div>
+                                        <p class="text-gray-700 text-sm mb-2">
+                                            这本书是深度学习领域的经典之作，内容全面且深入，推荐给所有对AI感兴趣的朋友。
+                                        </p>
+                                        <div class="text-xs text-gray-500">2024-01-15 18:30</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-900 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center text-gray-400">
+                <p>&copy; 2024 BookMart. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let quantity = 1;
+
+        function changeMainImage(src) {
+            document.getElementById('mainImage').src = src;
+            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                thumb.classList.remove('border-indigo-500');
+                thumb.classList.add('border-gray-300');
+            });
+            event.target.classList.add('border-indigo-500');
+            event.target.classList.remove('border-gray-300');
+        }
+
+        function changeQuantity(delta) {
+            quantity += delta;
+            if (quantity < 1) quantity = 1;
+            if (quantity > 999) quantity = 999;
+            document.getElementById('quantity').textContent = quantity;
+        }
+
+        // 选项卡切换
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                // 移除所有活动状态
+                document.querySelectorAll('.tab-button').forEach(btn => {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-gray-500', 'hover:text-gray-700');
+                });
+                
+                // 隐藏所有内容
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                
+                // 激活当前选项卡
+                this.classList.add('tab-active');
+                this.classList.remove('text-gray-500', 'hover:text-gray-700');
+                
+                // 显示对应内容
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.remove('hidden');
+            });
+        });
+    </script>
+</body>
+</html>

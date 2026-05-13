@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录注册 - BookMart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .form-transition {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen flex flex-col">
+    <!-- 顶部导航 -->
+    <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center">
+                        <i class="fas fa-book text-indigo-600 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-gray-900">BookMart</span>
+                    </a>
+                </div>
+                <div class="text-sm text-gray-600">
+                    还没有账号？ 
+                    <button id="switchToRegister" class="text-indigo-600 hover:text-indigo-800 font-medium">
+                        立即注册
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <div class="flex-1 flex">
+        <!-- 左侧背景图 -->
+        <div class="hidden lg:flex lg:w-1/2 gradient-bg items-center justify-center">
+            <div class="text-center text-white p-8">
+                <div class="mb-8">
+                    <i class="fas fa-book-open text-6xl mb-4"></i>
+                    <h2 class="text-4xl font-bold mb-4">欢迎来到BookMart</h2>
+                    <p class="text-xl text-gray-200 mb-8">发现知识的海洋，享受阅读的乐趣</p>
+                </div>
+                
+                <!-- 特色介绍 -->
+                <div class="grid grid-cols-1 gap-6 max-w-md mx-auto">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-star text-yellow-300"></i>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="font-semibold">精选图书</h3>
+                            <p class="text-sm text-gray-200">百万本优质图书</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-shipping-fast text-yellow-300"></i>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="font-semibold">极速配送</h3>
+                            <p class="text-sm text-gray-200">24小时内发货</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                            <i class="fas fa-shield-alt text-yellow-300"></i>
+                        </div>
+                        <div class="text-left">
+                            <h3 class="font-semibold">品质保证</h3>
+                            <p class="text-sm text-gray-200">正版图书保障</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧表单区域 -->
+        <div class="w-full lg:w-1/2 flex items-center justify-center p-8">
+            <div class="w-full max-w-md">
+                <!-- 登录表单 -->
+                <div id="loginForm" class="form-transition">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-indigo-100 rounded-full mb-4">
+                            <i class="fas fa-user text-2xl text-indigo-600"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">登录账户</h2>
+                        <p class="text-gray-600">登录后享受更多专属服务</p>
+                    </div>
+
+                    <!-- 社交登录 -->
+                    <div class="space-y-3 mb-6">
+                        <button class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200">
+                            <i class="fab fa-google text-red-500 mr-3"></i>
+                            <span class="font-medium">使用 Google 登录</span>
+                        </button>
+                        <button class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200">
+                            <i class="fab fa-weixin text-green-500 mr-3"></i>
+                            <span class="font-medium">使用微信登录</span>
+                        </button>
+                    </div>
+
+                    <div class="relative mb-6">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-gray-50 text-gray-500">或使用邮箱登录</span>
+                        </div>
+                    </div>
+
+                    <!-- 登录表单 -->
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">邮箱地址</label>
+                            <div class="relative">
+                                <input type="email" placeholder="请输入邮箱地址" required
+                                       class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <i class="fas fa-envelope text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">密码</label>
+                            <div class="relative">
+                                <input type="password" placeholder="请输入密码" required
+                                       class="w-full px-4 py-3 pl-12 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <button type="button" class="absolute inset-y-0 right-0 flex items-center pr-4">
+                                    <i class="fas fa-eye text-gray-400 hover:text-gray-600"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                                <span class="ml-2 text-sm text-gray-600">记住我</span>
+                            </label>
+                            <button type="button" class="text-sm text-indigo-600 hover:text-indigo-800">
+                                忘记密码？
+                            </button>
+                        </div>
+
+                        <button type="submit" class="w-full bg-indigo-600 text-white py-3 rounded-lg font-medium hover:bg-indigo-700 transition duration-200">
+                            <i class="fas fa-sign-in-alt mr-2"></i>登录
+                        </button>
+                    </form>
+
+                    <div class="mt-6 text-center">
+                        <span class="text-gray-600">还没有账号？</span>
+                        <button id="switchToRegisterBtn" class="text-indigo-600 hover:text-indigo-800 font-medium">
+                            立即注册
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 注册表单 -->
+                <div id="registerForm" class="form-transition hidden">
+                    <div class="text-center mb-8">
+                        <div class="inline-flex items-center justify-center w-16 h-16 bg-green-100 rounded-full mb-4">
+                            <i class="fas fa-user-plus text-2xl text-green-600"></i>
+                        </div>
+                        <h2 class="text-2xl font-bold text-gray-900 mb-2">创建账户</h2>
+                        <p class="text-gray-600">加入BookMart，开启阅读之旅</p>
+                    </div>
+
+                    <!-- 社交注册 -->
+                    <div class="space-y-3 mb-6">
+                        <button class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200">
+                            <i class="fab fa-google text-red-500 mr-3"></i>
+                            <span class="font-medium">使用 Google 注册</span>
+                        </button>
+                        <button class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-lg hover:bg-gray-50 transition duration-200">
+                            <i class="fab fa-weixin text-green-500 mr-3"></i>
+                            <span class="font-medium">使用微信注册</span>
+                        </button>
+                    </div>
+
+                    <div class="relative mb-6">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-300"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-2 bg-gray-50 text-gray-500">或使用邮箱注册</span>
+                        </div>
+                    </div>
+
+                    <!-- 注册表单 -->
+                    <form class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">用户名</label>
+                            <div class="relative">
+                                <input type="text" placeholder="请输入用户名" required
+                                       class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <i class="fas fa-user text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">邮箱地址</label>
+                            <div class="relative">
+                                <input type="email" placeholder="请输入邮箱地址" required
+                                       class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <i class="fas fa-envelope text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">手机号</label>
+                            <div class="relative">
+                                <input type="tel" placeholder="请输入手机号" required
+                                       class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <i class="fas fa-phone text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">密码</label>
+                            <div class="relative">
+                                <input type="password" placeholder="请输入密码" required
+                                       class="w-full px-4 py-3 pl-12 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                                <button type="button" class="absolute inset-y-0 right-0 flex items-center pr-4">
+                                    <i class="fas fa-eye text-gray-400 hover:text-gray-600"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">密码至少8位，包含字母和数字</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">确认密码</label>
+                            <div class="relative">
+                                <input type="password" placeholder="请再次输入密码" required
+                                       class="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                                <div class="absolute inset-y-0 left-0 flex items-center pl-4">
+                                    <i class="fas fa-lock text-gray-400"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <input type="checkbox" required class="mt-1 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500">
+                            <label class="ml-2 text-sm text-gray-600">
+                                我已阅读并同意
+                                <a href="#" class="text-indigo-600 hover:text-indigo-800">《用户协议》</a>
+                                和
+                                <a href="#" class="text-indigo-600 hover:text-indigo-800">《隐私政策》</a>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 transition duration-200">
+                            <i class="fas fa-user-plus mr-2"></i>创建账户
+                        </button>
+                    </form>
+
+                    <div class="mt-6 text-center">
+                        <span class="text-gray-600">已有账号？</span>
+                        <button id="switchToLoginBtn" class="text-indigo-600 hover:text-indigo-800 font-medium">
+                            立即登录
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 表单切换功能
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const switchToRegisterBtn = document.getElementById('switchToRegisterBtn');
+        const switchToLoginBtn = document.getElementById('switchToLoginBtn');
+        const switchToRegister = document.getElementById('switchToRegister');
+
+        function showRegisterForm() {
+            loginForm.classList.add('hidden');
+            registerForm.classList.remove('hidden');
+        }
+
+        function showLoginForm() {
+            registerForm.classList.add('hidden');
+            loginForm.classList.remove('hidden');
+        }
+
+        switchToRegisterBtn.addEventListener('click', showRegisterForm);
+        switchToRegister.addEventListener('click', showRegisterForm);
+        switchToLoginBtn.addEventListener('click', showLoginForm);
+
+        // 密码显示/隐藏功能
+        document.querySelectorAll('.fa-eye').forEach(eyeIcon => {
+            eyeIcon.addEventListener('click', function() {
+                const passwordInput = this.closest('.relative').querySelector('input');
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.classList.toggle('fa-eye');
+                this.classList.toggle('fa-eye-slash');
+            });
+        });
+
+        // 表单验证
+        document.querySelectorAll('form').forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 这里可以添加表单验证逻辑
+                const formData = new FormData(this);
+                console.log('表单提交:', Object.fromEntries(formData));
+                
+                // 模拟登录/注册成功
+                alert('操作成功！');
+                // 实际应用中这里会重定向到用户中心或首页
+                // window.location.href = 'profile.html';
+            });
+        });
+
+        // 输入框焦点效果
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('ring-2', 'ring-indigo-500');
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.classList.remove('ring-2', 'ring-indigo-500');
+            });
+        });
+    </script>
+</body>
+</html>
